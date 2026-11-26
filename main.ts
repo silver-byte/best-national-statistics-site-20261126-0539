@@ -23,7 +23,7 @@ cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true })
 
 const dossier = buildDossier(out, {
   text_max_bytes: 163840,
-  screenshots: { max: 3, max_bytes: 262144 },
+  screenshots: { max: 4, max_bytes: 262144 },
   app_max_files: 993,
   app_max_bytes: 16777216,
 });
