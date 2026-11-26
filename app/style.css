@@ -403,4 +403,45 @@ table.data td.hl { color: var(--red-600); font-weight: 700; }
   .site-nav a { font-size: 13px; padding: 7px 9px; }
   table.data { font-size: 12px; min-width: 420px; }
   .header-inner, .view { padding-left: 12px; padding-right: 12px; }
+  .view h2 { font-size: 17px; }
+  .panel { padding: 14px; }
+  .panel h3 { font-size: 16px; }
+  .lede { font-size: 14px; padding: 14px 16px; }
+}
+
+/* ---------- Narrow phones (down to 390px and below) ---------- */
+@media (max-width: 390px) {
+  .view { padding: 16px 10px 40px; }
+  .header-inner, .view { padding-left: 10px; padding-right: 10px; }
+  .header-inner { padding-top: 12px; padding-bottom: 12px; gap: 12px; }
+  .brand-badge { width: 38px; height: 38px; font-size: 22px; }
+  .brand-name { font-size: 16px; }
+  .brand-sub { font-size: 11px; }
+  .site-nav { gap: 4px; }
+  .site-nav a { font-size: 12px; padding: 6px 8px; }
+  .view h1 { font-size: 21px; }
+  .view .page-sub { font-size: 13px; margin-bottom: 16px; }
+  .lede { font-size: 13px; padding: 12px 14px; }
+  .grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .card { padding: 12px; }
+  .card .k-value { font-size: 16px; }
+  .card .k-label { font-size: 11px; }
+  .card .k-note { font-size: 11px; }
+  .panel { padding: 12px; margin-bottom: 18px; }
+  .panel h3 { font-size: 15px; }
+  .panel .panel-desc { font-size: 12px; }
+  .controls { padding: 10px 12px; gap: 8px; }
+  .controls label { font-size: 13px; }
+  .controls select,
+  .controls input[type="text"] { font-size: 13px; padding: 7px 10px; }
+  .controls .btn-group button { font-size: 12px; padding: 7px 10px; }
+  .two-col { grid-template-columns: 1fr; gap: 16px; }
+  table.data { font-size: 11px; min-width: 340px; }
+  table.data th, table.data td { padding: 8px 8px; }
+  .legend { gap: 10px; font-size: 12px; }
+  .query-bar { gap: 8px; }
+  .answer .big { font-size: 28px; }
+  .src-note { font-size: 11px; }
+  .site-footer { padding: 22px 12px; }
+  .footer-inner { font-size: 12px; }
 }

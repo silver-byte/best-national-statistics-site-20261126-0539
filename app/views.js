@@ -66,8 +66,9 @@
   // 通用可排序数据表。columns: [{k, label, numeric}]
   function dataTable(columns, rows, opts) {
     opts = opts || {};
-    var sortKey = opts.sortKey || columns[0].k;
-    var asc = opts.asc === false ? false : true;
+    var saved = VIEWS._state[(opts.tableId || '') + 'Sort'];
+    var sortKey = (saved && saved.key) || opts.sortKey || columns[0].k;
+    var asc = saved ? saved.asc : (opts.asc === false ? false : true);
     var sorted = rows.slice().sort(function (a, b) {
       var va = a[sortKey];
       var vb = b[sortKey];
@@ -84,8 +85,8 @@
       return '<tr>' + columns.map(function (c) {
         var v = r[c.k];
         var t = (typeof v === 'number') ? num(v, c.d) : esc(v == null ? '' : v);
-        if (c.k === 'hl') t = '<td class="hl">' + t + '</td>';
-        return '<td>' + t + '</td>';
+        var cls = (c.k === 'hl') ? ' class="hl"' : '';
+        return '<td' + cls + '>' + t + '</td>';
       }).join('') + '</tr>';
     }).join('');
     return '<div class="table-wrap" data-sortable="' + esc(opts.tableId || '') +
@@ -504,6 +505,88 @@
       panel(picked.label + ' 历年走势', picked.unit + '，全国口径',
         chartBody,
         srcNote(d[picked.k]) + chartTypeControl('expMode'));
+  };
+
+  // ---------- 交互控件：事件委托 ----------
+  // 图表的"柱状/折线/表格"切换按钮、表格表头排序、以及数据浏览器的指标
+  // 下拉选择，均通过 document 上的事件委托实现，页面重渲染后仍可用。
+  function bindControls() {
+    document.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (t && t.closest) {
+        var group = t.closest('.btn-group[data-charttype]');
+        if (group) {
+          var mode = t.getAttribute('data-mode');
+          if (!mode) return;
+          var stateId = group.getAttribute('data-charttype');
+          VIEWS._state[stateId] = mode;
+          Array.prototype.forEach.call(group.querySelectorAll('button'), function (b) {
+            b.classList.toggle('active', b === t);
+          });
+          renderCurrent();
+          return;
+        }
+        var th = t.closest('th[data-key]');
+        if (th) {
+          var tableId = th.getAttribute('data-route');
+          var wrap = th.closest('.table-wrap[data-sortable]');
+          if (wrap && tableId) {
+            var key = th.getAttribute('data-key');
+            var cur = wrap.getAttribute('data-sortkey');
+            var asc = wrap.getAttribute('data-asc') === 'true';
+            if (cur === key) asc = !asc; else asc = true;
+            VIEWS._state[tableId + 'Sort'] = { key: key, asc: asc };
+            renderCurrent();
+          }
+          return;
+        }
+      }
+    });
+
+    document.addEventListener('change', function (ev) {
+      var sel = ev.target;
+      if (sel && sel.hasAttribute && sel.hasAttribute('data-yearselect')) {
+        var stateId = sel.getAttribute('data-yearselect');
+        VIEWS._state[stateId] = sel.value;
+        renderCurrent();
+      }
+    });
+  }
+
+  // 触发当前路由重新渲染（复用 main.js 的 render 逻辑）。
+  function renderCurrent() {
+    var route = location.hash.replace(/^#\/?/, '').split('/')[0].split('?')[0];
+    var ROUTES = window.VIEWS_RENDER;
+    var fn = ROUTES[route];
+    var view = document.getElementById('view');
+    if (fn && view) {
+      view.innerHTML = fn();
+      var NAV_LINKS = document.querySelectorAll('.site-nav a[data-route]');
+      Array.prototype.forEach.call(NAV_LINKS, function (a) {
+        var on = a.getAttribute('data-route') === route;
+        if (on) { a.setAttribute('aria-current', 'page'); a.classList.add('active'); }
+        else { a.removeAttribute('aria-current'); a.classList.remove('active'); }
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bindControls);
+  } else {
+    bindControls();
+  }
+
+  window.VIEWS_RENDER = {
+    '': VIEWS.home,
+    gdp: VIEWS.gdp,
+    population: VIEWS.population,
+    employment: VIEWS.employment,
+    prices: VIEWS.prices,
+    income: VIEWS.income,
+    industry: VIEWS.industry,
+    trade: VIEWS.trade,
+    regions: VIEWS.regions,
+    explorer: VIEWS.explorer
   };
 
   window.VIEWS = VIEWS;
