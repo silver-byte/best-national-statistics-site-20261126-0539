@@ -113,6 +113,7 @@
   }
 
   var VIEWS = {};
+  VIEWS._state = {};
 
   // ================================================================
   // #/ 总览 Dashboard
@@ -214,7 +215,7 @@
 
     return '<h1>国内生产总值</h1>' +
       '<p class="page-sub">GDP 总量、增速、产业构成与季度走势 · 国家统计局口径</p>' +
-      lede('2024 年全国国内生产总值（GDP）达 <strong>' + num(sel.value) + '</strong> 亿元，按不变价格计算同比增长 <strong>' + sel.year >= 0 ? d.gdpGrowth.series[9].value + '</strong>%。三次产业中第三产业占比最高，经济结构持续优化。') +
+      lede('2024 年全国国内生产总值（GDP）达 <strong>' + num(sel.value) + '</strong> 亿元，按不变价格计算同比增长 <strong>' + d.gdpGrowth.series[9].value + '</strong>%。三次产业中第三产业占比最高，经济结构持续优化。') +
       '<div class="grid">' +
       kcard('GDP（2024）', num(sel.value), '亿元', '现价'),
       kcard('同比增速（2024）', d.gdpGrowth.series[9].value, '%', '不变价'),
@@ -287,7 +288,15 @@
         [{ k: 'k', label: '指标', numeric: false }, { k: 'v', label: '数值', numeric: true, d: 0 }],
         [{ k: '城镇新增就业', v: e.urbanNewJobs }, { k: '城镇调查失业率', v: e.urbanSurveyedRate }, { k: '农民工总量', v: e.migrantWorkers }],
         { tableId: 'employment' }) +
-      '</section>' + srcNote(e);
+      '</section>' +
+      panel('2024 就业核心指标对比', '城镇新增就业、失业率与农民工总量',
+        C.barChart([
+          { name: '城镇新增就业', value: e.urbanNewJobs },
+          { name: '调查失业率', value: e.urbanSurveyedRate },
+          { name: '农民工总量', value: e.migrantWorkers }
+        ], { label: '万人', unit: '万人', color: '#1d549e' }),
+        srcNote(e)) +
+      srcNote(e);
   };
   // ================================================================
   // #/prices 物价
@@ -404,3 +413,98 @@
         ], { label: '同比 %', unit: '%', color: '#1d549e' }),
         srcNote(d.industry) + srcNote(d.investment));
   };
+
+  // ================================================================
+  // #/trade 对外贸易
+  // ================================================================
+  VIEWS.trade = function () {
+    var d = D;
+    var t = d.trade;
+    var mode = VIEWS._state.tradeMode || 'line';
+    var trendBody = mode === 'table'
+      ? dataTable([{ k: 'year', label: '年份', numeric: false }, { k: 'value', label: '进出口总额（亿元）', numeric: true }],
+          d.tradeTrend.series, { tableId: 'tradeTrend' })
+      : C.lineChart(d.tradeTrend.series, { label: '进出口总额 亿元', unit: '亿元', color: '#2f6cc0' });
+
+    return '<h1>对外贸易</h1>' +
+      '<p class="page-sub">货物进出口总额、顺差与年度趋势 · 国家统计局海关口径</p>' +
+      lede('2024 年全国货物进出口总额 <strong>' + num(t.total) + '</strong> 亿元，同比增长 <strong>' + t.growth + '</strong>%。其中出口 <strong>' + num(t.exports) + '</strong> 亿元，进口 <strong>' + num(t.imports) + '</strong> 亿元，贸易顺差 <strong>' + num(t.surplus) + '</strong> 亿元，外贸保持韧性增长。') +
+      '<div class="grid">' +
+      kcard('进出口总额（2024）', num(t.total), '亿元', '人民币计价'),
+      kcard('出口（2024）', num(t.exports), '亿元', '人民币计价'),
+      kcard('进口（2024）', num(t.imports), '亿元', '人民币计价'),
+      kcard('贸易顺差（2024）', num(t.surplus), '亿元', '出口减进口'),
+      kcard('进出口增长（2024）', t.growth, '%', '同比'),
+      '</div>' +
+      panel('货物进出口总额 2019—2024', '进出口总额（亿元），可切换图表类型', trendBody,
+        srcNote(d.tradeTrend) + chartTypeControl('tradeMode')) +
+      panel('进出口结构 2024', '出口与进口对比（亿元）',
+        C.barChart([
+          { name: '出口', value: t.exports },
+          { name: '进口', value: t.imports },
+          { name: '顺差', value: t.surplus }
+        ], { label: '亿元', unit: '亿元', color: '#0a7d4b' }),
+        srcNote(t));
+  };
+
+  // ================================================================
+  // #/regions 地区数据
+  // ================================================================
+  VIEWS.regions = function () {
+    var d = D;
+    var regs = d.regions.series;
+    return '<h1>地区数据</h1>' +
+      '<p class="page-sub">31 个省份 2024 年地区生产总值与排名 · 国家统计局地区口径</p>' +
+      lede('2024 年广东、江苏、山东位列全国地区生产总值前三名，均超 <strong>9.8 万亿元</strong>。东部沿海省份经济体量领先，中部与西部省份稳步追赶，区域发展格局持续优化。') +
+      '<div class="grid">' +
+      kcard('GDP 第一', regs[0].region, '万亿元', num(regs[0].value) + ' 亿元'),
+      kcard('GDP 第二', regs[1].region, '万亿元', num(regs[1].value) + ' 亿元'),
+      kcard('GDP 第三', regs[2].region, '万亿元', num(regs[2].value) + ' 亿元'),
+      kcard('覆盖省份', regs.length, '个', '31 个省市区'),
+      '</div>' +
+      panel('2024 年各省 GDP 排名（亿元）', '31 个省份地区生产总值，可切换图表类型',
+        C.barChart(regs, { label: '地区 GDP', unit: '亿元', color: '#b0701f' }),
+        srcNote(d.regions) + chartTypeControl('regionsMode')) +
+      panel('2024 年各地区生产总值', '31 个省份，按 GDP 降序排列',
+        dataTable([{ k: 'region', label: '地区', numeric: false }, { k: 'value', label: 'GDP（亿元）', numeric: true, d: 1 }],
+          regs, { tableId: 'regions', sortKey: 'value', asc: false }),
+        srcNote(d.regions));
+  };
+
+  // ================================================================
+  // #/explorer 数据浏览器
+  // ================================================================
+  VIEWS.explorer = function () {
+    var d = D;
+    var sel = VIEWS._state.expKey || 'gdpAnnual';
+    var items = [
+      { k: 'gdpAnnual', label: '国内生产总值', unit: '亿元', color: '#2f6cc0' },
+      { k: 'gdpGrowth', label: 'GDP 同比增速', unit: '%', color: '#d63a3a' },
+      { k: 'popTrend', label: '年末人口', unit: '万人', color: '#0a7d4b' },
+      { k: 'incomeTrend', label: '人均可支配收入', unit: '元', color: '#7a4bd6' },
+      { k: 'tradeTrend', label: '货物进出口总额', unit: '亿元', color: '#b0701f' }
+    ];
+    var picked = null;
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].k === sel) picked = items[i];
+    }
+    if (!picked) picked = items[0];
+    var series = d[picked.k].series;
+    var optsHtml = items.map(function (it) {
+      return '<option value="' + it.k + '"' + (it.k === picked.k ? ' selected' : '') + '>' + it.label + '</option>';
+    }).join('');
+
+    var chartBody = C.lineChart(series, { label: picked.label + ' ' + picked.unit, unit: picked.unit, color: picked.color });
+
+    return '<h1>数据浏览器</h1>' +
+      '<p class="page-sub">按指标交互浏览全国历年数据 · 国家统计局口径</p>' +
+      lede('从下拉框选择一项指标，即可查看其 2015—2024 年全国历年走势。所有数据均来自 <strong>国家统计局</strong> 公开统计资料。') +
+      '<div class="controls"><label for="exp-key">指标：</label>' +
+      '<select id="exp-key" data-yearselect="expKey">' + optsHtml + '</select></div>' +
+      panel(picked.label + ' 历年走势', picked.unit + '，全国口径',
+        chartBody,
+        srcNote(d[picked.k]) + chartTypeControl('expMode'));
+  };
+
+  window.VIEWS = VIEWS;
+})();

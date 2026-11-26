@@ -12,8 +12,6 @@
 (function () {
   'use strict';
 
-  var SVGNS = 'http://www.w3.org/2000/svg';
-
   var DEFAULTS = {
     width: 820,
     height: 400,
@@ -269,7 +267,7 @@
   // ---------- 包裹 SVG ----------
   function chartWrap(inner, opts) {
     var s = [];
-    s.push('<svg' + attr('xmlns', SVGNS) + attr('viewBox', '0 0 ' + opts.width + ' ' + opts.height) +
+    s.push('<svg' + attr('viewBox', '0 0 ' + opts.width + ' ' + opts.height) +
       attr('role', 'img') + attr('aria-label', opts.label || '') + '>');
     s.push(inner);
     s.push('</svg>');
