@@ -1,0 +1,28 @@
+{
+  "shots": [
+    {
+      "file": "screenshots/1-cover.jpg",
+      "route": "#/",
+      "viewport": { "width": 1280, "height": 800 },
+      "label": "Overview cover"
+    },
+    {
+      "file": "screenshots/2-economy.jpg",
+      "route": "#/economy",
+      "viewport": { "width": 1280, "height": 800 },
+      "label": "Economy"
+    },
+    {
+      "file": "screenshots/3-states.jpg",
+      "route": "#/states",
+      "viewport": { "width": 1280, "height": 800 },
+      "label": "States"
+    },
+    {
+      "file": "screenshots/4-phone.jpg",
+      "route": "#/",
+      "viewport": { "width": 390, "height": 844 },
+      "label": "Phone overview"
+    }
+  ]
+}
