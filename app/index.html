@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>全国统计数据网站 · 国家统计局</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#/" aria-label="首页">
+        <span class="brand-badge">统</span>
+        <span class="brand-text">
+          <span class="brand-name">全国统计数据网站</span>
+          <span class="brand-sub">中华人民共和国国民经济和社会发展数据</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#/" data-route="">总览</a>
+        <a href="#/gdp" data-route="gdp">国内生产总值</a>
+        <a href="#/population" data-route="population">人口</a>
+        <a href="#/employment" data-route="employment">就业与工资</a>
+        <a href="#/prices" data-route="prices">物价</a>
+        <a href="#/income" data-route="income">收入与消费</a>
+        <a href="#/industry" data-route="industry">工业与投资</a>
+        <a href="#/trade" data-route="trade">对外贸易</a>
+        <a href="#/regions" data-route="regions">地区数据</a>
+        <a href="#/explorer" data-route="explorer">数据浏览器</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="view" class="view" aria-live="polite">
+    <noscript>
+      <p class="noscript">本网站需要启用 JavaScript 以渲染数据图表。请启用后刷新页面。</p>
+    </noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>全国统计数据网站 · 数据来源：中华人民共和国国家统计局（国家统计局）公开发布的统计公报与月度统计资料。</p>
+      <p class="footer-note">网站所载数据均标注统计口径与统计周期，仅供参考。最新完整数据请以国家统计局官方发布为准。</p>
+      <p class="footer-meta">© 2026 全国统计数据网站 · 仅使用本地静态资源，无网络请求</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="charts.js"></script>
+  <script src="views.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
