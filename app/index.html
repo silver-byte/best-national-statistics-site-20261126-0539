@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>US National Statistics Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#/">
+        <span class="brand-badge" aria-hidden="true">USA</span>
+        <span class="brand-text">
+          <strong>National Statistics Portal</strong>
+          <small>Data on the United States</small>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Primary">
+        <a href="#/" data-route="/">Overview</a>
+        <a href="#/economy" data-route="economy">Economy</a>
+        <a href="#/population" data-route="population">Population</a>
+        <a href="#/jobs" data-route="jobs">Jobs</a>
+        <a href="#/prices" data-route="prices">Prices</a>
+        <a href="#/income" data-route="income">Income</a>
+        <a href="#/trade" data-route="trade">Trade</a>
+        <a href="#/states" data-route="states">States</a>
+        <a href="#/explorer" data-route="explorer">Explorer</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="view" class="view" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>
+        All figures are drawn from official published releases of the U.S. Census Bureau,
+        the Bureau of Economic Analysis, the Bureau of Labor Statistics, and the Federal
+        Reserve. Every number on this page carries its source and reference period.
+        Reference periods and currency are shown inline with each figure. This is a
+        demonstration project and is not an official government website.
+      </p>
+      <p class="footer-meta">Built for make.fun · US National Statistics Portal</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="charts.js"></script>
+  <script src="views.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
