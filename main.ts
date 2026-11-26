@@ -10,6 +10,7 @@ const outDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
 fs.mkdirSync(outDir, { recursive: true });
 
 function copyDir(src, dest) {
+  fs.mkdirSync(dest, { recursive: true });
   for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
     const from = path.join(src, entry.name);
     const to = path.join(dest, entry.name);
