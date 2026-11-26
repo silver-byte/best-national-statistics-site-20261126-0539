@@ -1,0 +1,6 @@
+[
+  { "name": "1-cover.jpg", "route": "#/", "width": 1280, "height": 800 },
+  { "name": "2-gdp.jpg", "route": "#/gdp", "width": 1280, "height": 800 },
+  { "name": "3-explorer.jpg", "route": "#/explorer", "width": 1280, "height": 800 },
+  { "name": "4-phone.jpg", "route": "#/", "width": 390, "height": 844 }
+]
